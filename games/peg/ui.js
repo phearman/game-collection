@@ -2,16 +2,16 @@ import {
   SIZE, PEG, CENTER, isHole, initState, tapState, undoState, canUndo, hintState, jumpsFrom, pegCount,
   resultFor, gradeFor, scoreFor, detailFor, newGameResult, findHint, cursorMove,
   HELP_RULES, demoSteps,
-} from './logic.js?v=5ccf94d7';
-import { createProfile } from '../../shared/profile.js?v=5ccf94d7';
-import { LocalStore } from '../../shared/stores/local.js?v=5ccf94d7';
-import { ACHIEVEMENTS } from '../../shared/progress.js?v=5ccf94d7';
-import { bindThemeToggle } from '../../shared/theme.js?v=5ccf94d7';
-import { play as playSound, music } from '../../shared/sound.js?v=5ccf94d7';
-import { setupHelp } from '../../shared/help.js?v=5ccf94d7';
-import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=5ccf94d7';
-import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=5ccf94d7';
-import { confirmQuitBest } from '../../shared/quit.js?v=5ccf94d7';
+} from './logic.js?v=70e1c30f';
+import { createProfile } from '../../shared/profile.js?v=70e1c30f';
+import { LocalStore } from '../../shared/stores/local.js?v=70e1c30f';
+import { ACHIEVEMENTS } from '../../shared/progress.js?v=70e1c30f';
+import { bindThemeToggle } from '../../shared/theme.js?v=70e1c30f';
+import { play as playSound, music } from '../../shared/sound.js?v=70e1c30f';
+import { setupHelp } from '../../shared/help.js?v=70e1c30f';
+import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=70e1c30f';
+import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=70e1c30f';
+import { confirmQuitBest } from '../../shared/quit.js?v=70e1c30f';
 
 const GAME_ID = 'peg';
 const $ = (id) => document.getElementById(id);

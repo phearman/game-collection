@@ -1,15 +1,16 @@
 // 畫面 C「我的」:等級、成就、各遊戲統計、最近 50 局、匯出/匯入。只顯示 profile.summary(),不寫規則。
-import { createProfile } from '../shared/profile.js?v=5ccf94d7';
-import { LocalStore } from '../shared/stores/local.js?v=5ccf94d7';
-import { bindThemeToggle } from '../shared/theme.js?v=5ccf94d7';
-import { achIcon, iconEl } from '../shared/icons.js?v=5ccf94d7';
-import { ACHIEVEMENTS, xpBreakdown } from '../shared/progress.js?v=5ccf94d7';
-import { XP_EXAMPLES, signedXp } from '../shared/xp-explain.js?v=5ccf94d7';
-import { cloudEnabled } from '../shared/supabase-config.js?v=5ccf94d7';
-import { bindGlobalMusicSelect } from '../shared/help.js?v=5ccf94d7';
+import { createProfile } from '../shared/profile.js?v=70e1c30f';
+import { LocalStore } from '../shared/stores/local.js?v=70e1c30f';
+import { bindThemeToggle } from '../shared/theme.js?v=70e1c30f';
+import { achIcon, iconEl } from '../shared/icons.js?v=70e1c30f';
+import { ACHIEVEMENTS, xpBreakdown } from '../shared/progress.js?v=70e1c30f';
+import { displayBest } from '../shared/game-best.js?v=70e1c30f';
+import { XP_EXAMPLES, signedXp } from '../shared/xp-explain.js?v=70e1c30f';
+import { cloudEnabled } from '../shared/supabase-config.js?v=70e1c30f';
+import { bindGlobalMusicSelect } from '../shared/help.js?v=70e1c30f';
 
 const $ = (id) => document.getElementById(id);
-const accountReady = cloudEnabled ? await (await import('./account.js?v=5ccf94d7')).initAccount() : null;
+const accountReady = cloudEnabled ? await (await import('./account.js?v=70e1c30f')).initAccount() : null;
 const profile = await createProfile({ store: new LocalStore() });
 accountReady?.();
 const RESULT = { win: '勝', lose: '敗', quit: '放棄' };
@@ -68,7 +69,7 @@ async function render() {
   $('games').replaceChildren(table(
     [['遊戲'], ['局數', 1], ['勝', 1], ['最佳', 1], ['時間', 1], ['最近']],
     s.games.filter((g) => g.stats).map(({ id, stats: st }) => [
-      titles[id], st.plays_count, st.wins_count, st.best_score.toLocaleString(), hm(st.total_sec),
+      titles[id], st.plays_count, st.wins_count, displayBest(id, st).toLocaleString(), hm(st.total_sec),
       st.last_played_at ? mdhm(st.last_played_at) : '—',
     ]),
     '還沒有紀錄,去玩一局吧!',

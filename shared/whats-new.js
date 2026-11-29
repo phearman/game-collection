@@ -1,5 +1,5 @@
-import { CHANGELOG } from './changelog.js?v=5ccf94d7';
-import { GAMES } from './games.js?v=5ccf94d7';
+import { CHANGELOG } from './changelog.js?v=70e1c30f';
+import { GAMES } from './games.js?v=70e1c30f';
 
 export const SEEN_UPDATE_KEY = 'gc:seen-update';
 

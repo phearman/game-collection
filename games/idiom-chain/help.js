@@ -1,36 +1,36 @@
-import { initState, chooseState, currentWord, answerOf, currentChoices, cardsOf, stepScore } from './logic.js?v=5ccf94d7';
+import { initState, fillState, cellsOf, seededRng } from './logic.js?v=70e1c30f';
 
 const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 
 export const HELP_RULES = [
-  '看目前成語的最後一個字,從 4 張卡中找出第一個字相同的那張。',
-  '一局接 10 步,每步只有 1 張接得上。',
-  '答錯的卡會標紅、不能再按,可以再選;答對後可查看《成語典》,再按「下一步」。',
-  '每步 100 分,每錯一次扣 30 分,最低 10 分;時間另記。',
-  '接完 10 步結算,列出整條接龍。',
+  '看上方四格漫畫,猜出它說的成語;點任一格可以放大。',
+  '入門挖 1 字、4 個候選;一般挖 2 字、6 個候選,先填左邊的空格,點已填的字可退回。',
+  '空格填滿才判分:全對 1 分亮綠;有錯標紅並顯示正確成語,不能重答。',
+  '每題答完顯示成語意思與「📖 看漫畫」;一局 10 題,答對幾題就幾分。',
+  '最佳分依入門、一般分開記。',
 ];
 
-// R1:授權標示沿用 G16(說明頁註明詞表來源並連到 G16 的 THUOCL 授權檔)。
-export const HELP_SOURCE = '詞表沿用成語填空:THUOCL 成語(<a href="../idiom/LICENSE-THUOCL.txt" target="_blank" rel="noopener noreferrer">MIT 授權</a>)與教育部《成語典》詞目交集。';
+// R10:示範用固定資料(⛔ 連網),盤面以 logic.js 實算。
+export const DEMO_POOL = Object.freeze([
+  { word: '守株待兔', slug: 'shouzhu-daitu', meaning: '' }, { word: '亡羊補牢', slug: 'wangyang-bulao', meaning: '' },
+  { word: '自相矛盾', slug: 'zixiang-maodun', meaning: '' }, { word: '畫蛇添足', slug: 'huashe-tianzu', meaning: '' },
+  { word: '狐假虎威', slug: 'hujia-huwei', meaning: '' }, { word: '畫龍點睛', slug: 'hualong-dianjing', meaning: '' },
+]);
 
-// R9:示範盤面以 logic 固定種子實算(⛔ 手寫)。
 export function demoSteps() {
-  const before = initState({ seed: 'idiom-chain-help' });
-  const answer = answerOf(before), end = [...currentWord(before)].at(-1);
-  const wrong = currentChoices(before).find((word) => word !== answer);
-  const missed = chooseState(before, wrong);
-  const solved = chooseState(missed, answer);
+  const before = initState('normal', DEMO_POOL, seededRng('idiom-picture-help'));
+  const q = before.questions[0];
+  const answers = q.blanks.map((pos) => [...q.word][pos]);
+  const wrong = q.choices.find((ch) => !answers.includes(ch));
+  const first = fillState(before, answers[0]);
+  const missed = fillState(first, wrong);
+  const right = fillState(first, answers[1]);
   return [
-    { before, after: missed, word: wrong, kind: 'fail', caption: `試選「${wrong}」`,
-      result: `它的第一個字不是「${end}」,這張標紅,錯誤 +1,可以再選。` },
-    { before: missed, after: solved, word: answer, kind: 'ok', caption: `改選「${answer}」`,
-      result: `「${end}」接上了!這一步 ${stepScore(solved.errors[0])} 分。` },
+    { before, after: first, kind: 'ok', caption: `先填左邊的空格「${answers[0]}」`, result: '左邊填好了,接著填右邊。' },
+    { before: first, after: missed, kind: 'fail', caption: `右邊填「${wrong}」`, result: `填滿才判分:錯了標紅,正確是「${q.word}」,不能重答。` },
+    { before: first, after: right, kind: 'ok', caption: `右邊改填「${answers[1]}」`, result: '全對,這題得 1 分。' },
   ];
 }
 
-export const renderDemo = (s) => {
-  const word = [...currentWord(s)];
-  return `<div class="chain-current demo">${word.map((ch, i) => `<span class="chain-char${i === word.length - 1 ? ' tail' : ''}">${esc(ch)}</span>`).join('')}</div>`
-    + `<div class="chain-cards demo">${cardsOf(s).map((card) =>
-      `<span class="chain-card${card.right ? ' right' : ''}${card.wrong ? ' wrong' : ''}">${esc(card.word)}</span>`).join('')}</div>`;
-};
+export const renderDemo = (s) => `<div class="pic-cells demo">${cellsOf(s).map((cell) =>
+  `<span class="pic-cell${cell.blank ? ' blank' : ''}${cell.wrong ? ' wrong' : ''}${cell.right ? ' right' : ''}">${esc(cell.text)}</span>`).join('')}</div>`;

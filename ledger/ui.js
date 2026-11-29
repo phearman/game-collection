@@ -1,6 +1,6 @@
-import { bindThemeToggle } from '../shared/theme.js?v=5ccf94d7';
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../shared/supabase-config.js?v=5ccf94d7';
-import { ledgerCSV, renderLedger } from './logic.js?v=5ccf94d7';
+import { bindThemeToggle } from '../shared/theme.js?v=70e1c30f';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../shared/supabase-config.js?v=70e1c30f';
+import { ledgerCSV, renderLedger } from './logic.js?v=70e1c30f';
 
 bindThemeToggle(document.getElementById('theme'));
 const token=new URL(location.href).searchParams.get('t');

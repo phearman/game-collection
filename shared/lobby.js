@@ -1,7 +1,8 @@
 // 大廳釘選、精選、分類與排序(RS38 第一期,純前端)。規則見 workbook/plans/rs38-lobby-pin.md §2。
 // 動態內容一律 textContent/屬性;偏好與釘選只存本機(R15;雲端同步列第二期)。
-import { CHANGELOG } from './changelog.js?v=5ccf94d7';
-import { iconEl } from './icons.js?v=5ccf94d7';
+import { CHANGELOG } from './changelog.js?v=70e1c30f';
+import { displayBest } from './game-best.js?v=70e1c30f';
+import { iconEl } from './icons.js?v=70e1c30f';
 
 export const CATEGORIES = [
   { id: 'puzzle', label: '益智' },
@@ -132,7 +133,7 @@ export function mountLobby({ doc, games, recent, saves = new Set(), storage = de
     link.append(head, title);
     if (note) link.append(node('p', 'card-note', note));
     link.append(node('p', 'card-desc', g.desc));
-    const best = g.stats?.best_score ?? 0;
+    const best = displayBest(g.id, g.stats); // RS138 r1 H1
     if (best) link.append(node('p', 'card-meta', `最佳 ${best.toLocaleString()}`));
     wrap.append(link);
     // R1/R18:📌 鈕是卡片連結的兄弟元素,⛔ 放進 <a>。

@@ -1,6 +1,7 @@
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js?v=5ccf94d7';
-import { levelFor } from './progress.js?v=5ccf94d7';
-import { markCloudOffline } from './cloud-status.js?v=5ccf94d7';
+import { PICTURE_GAME, PICTURE_LEVELS, pictureBestOf, displayBest } from './game-best.js?v=70e1c30f';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js?v=70e1c30f';
+import { levelFor } from './progress.js?v=70e1c30f';
+import { markCloudOffline } from './cloud-status.js?v=70e1c30f';
 
 const AUTH_KEY = 'gc:auth';
 const REFRESH_LOCK_KEY = 'gc:auth-refresh-lock';
@@ -86,6 +87,15 @@ export function mergeRecords(local, cloud) {
         if (a !== undefined || b !== undefined) best[difficulty] = Math.max(num(a), num(b));
       }
       stats[id].detail = { ...stats[id].detail, best_by_difficulty: best };
+    }
+    // RS138 R7:G17 看圖猜成語依難度的最佳分,合併時兩邊取大。
+    if (id === PICTURE_GAME && (s.detail?.picture_best || c.detail?.picture_best)) {
+      // r1 L2:數值夾在 0~10(pictureBestOf),壞值不蓋掉另一側;遊戲層 best_score 跟著 picture_best 最大值。
+      const a = pictureBestOf(s.detail), b = pictureBestOf(c.detail);
+      const best = {};
+      for (const level of PICTURE_LEVELS) if (a[level] !== undefined || b[level] !== undefined) best[level] = Math.max(a[level] ?? 0, b[level] ?? 0);
+      stats[id].detail = { ...stats[id].detail, picture_best: best };
+      stats[id].best_score = displayBest(id, stats[id]);
     }
   }
   const plays = new Map((cloud.plays ?? []).map((p) => [p.id, structuredClone(p)]));
@@ -505,7 +515,7 @@ export async function selectCloudStore(local) {
   };
   if (!rt.auth.session) { showNotice(); return guarded(local); }
   if (!rt.store) {
-    const { SupabaseStore } = await import('./stores/supabase.js?v=5ccf94d7');
+    const { SupabaseStore } = await import('./stores/supabase.js?v=70e1c30f');
     rt.store = new SupabaseStore({ auth: rt.auth });
     try {
       rt.notice = await prepareCloudStore({ auth: rt.auth, local, cloud: rt.store });

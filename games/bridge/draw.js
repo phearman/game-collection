@@ -1,5 +1,5 @@
-import { FIELD_W, FIELD_H, PILLAR_H, FALL_SECONDS, DROP_SECONDS, comboText } from './logic.js?v=5ccf94d7';
-import { skinPalette } from '../stairs/skins.js?v=5ccf94d7';
+import { FIELD_W, FIELD_H, PILLAR_H, FALL_SECONDS, DROP_SECONDS, comboText } from './logic.js?v=70e1c30f';
+import { skinPalette } from '../stairs/skins.js?v=70e1c30f';
 
 export function readPalette(css, skin = 'classic', dark = false) {
   const base = {

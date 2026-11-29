@@ -1,4 +1,5 @@
-import { parseDailySlot } from './daily-slots.js?v=5ccf94d7';
+import { PICTURE_GAME, PICTURE_LEVELS, PICTURE_MAX, pictureBestOf, displayBest } from './game-best.js?v=70e1c30f';
+import { parseDailySlot } from './daily-slots.js?v=70e1c30f';
 // 個人紀錄規則層(RS1):XP、等級、成就、連續天數、遊戲時間、匯入檔驗證。
 // 純函式:不碰 DOM、不碰 localStorage,時間一律由呼叫端傳入(毫秒)。
 // 第二期要搬成伺服器端觸發器,所以規則只能寫在這裡;profile.js 只負責串接。
@@ -220,6 +221,12 @@ function nextDetail(gameId, detail, result, play = {}, { score, difficulty, assi
     const prev = Array.isArray(detail.recent) ? detail.recent.filter((w) => typeof w === 'string') : [];
     return { ...detail, recent: [play.answer, ...prev].slice(0, WORDLE_RECENT) };
   }
+  // RS138 R7:G17 看圖猜成語最佳分依難度(detail.level)分開記;舊玩法的 best_score 不沿用(r1 L1:不是純物件當 {},夾 0~10)。
+  if (gameId === PICTURE_GAME && result === 'win' && play.mode === 'picture' && PICTURE_LEVELS.includes(play.level)
+    && Number.isSafeInteger(score) && score >= 0) {
+    const best = pictureBestOf(detail);
+    return { ...detail, picture_best: { ...best, [play.level]: Math.min(PICTURE_MAX, Math.max(best[play.level] ?? 0, score)) } };
+  }
   if (gameId === 'sudoku' && result !== 'quit' && !assist
     && ['beginner', 'normal', 'hard', 'expert'].includes(difficulty)) {
     return { ...detail, best_by_difficulty: { ...detail.best_by_difficulty,
@@ -280,8 +287,12 @@ export function applyFinish(input) {
   const prev = input.stats[gameId] ?? emptyStats(gameId);
   // 數獨按原始難度比較;舊遊戲層最佳不回填到各難度(RS86)。
   const recordsDifficulty = ['beginner', 'normal', 'hard', 'expert'].includes(sudokuDifficulty);
-  const bestBefore = gameId === 'sudoku' ? (prev.detail?.best_by_difficulty?.[sudokuDifficulty] ?? 0) : (prev.best_score || 0);
-  const isBest = completed && !assist && (gameId !== 'sudoku' || recordsDifficulty) && score > bestBefore;
+  // RS138 r1 H1:G17 看圖猜成語按本局難度的 picture_best 比(與畫面一致);非看圖局不算新最佳。
+  const pictureLevel = gameId === PICTURE_GAME ? detail?.level : null;
+  const bestBefore = gameId === 'sudoku' ? (prev.detail?.best_by_difficulty?.[sudokuDifficulty] ?? 0)
+    : gameId === PICTURE_GAME ? (pictureBestOf(prev.detail)[pictureLevel] ?? 0) : (prev.best_score || 0);
+  const isBest = completed && !assist && (gameId !== 'sudoku' || recordsDifficulty)
+    && (gameId !== PICTURE_GAME || (detail?.mode === 'picture' && PICTURE_LEVELS.includes(pictureLevel))) && score > bestBefore;
   const recordsGameBest = gameId !== 'sudoku' || ['normal', 'hard', 'expert'].includes(sudokuDifficulty);
 
   const gameStats = {
@@ -293,6 +304,8 @@ export function applyFinish(input) {
     last_played_at: iso(endedAt),
     detail: nextDetail(gameId, prev.detail ?? {}, result, detail, { score, difficulty: sudokuDifficulty, assist }),
   };
+  // RS138 r1 H1:G17 的遊戲層 best_score 一律 = picture_best 各難度最大值(可以比舊接龍的分數小)。
+  if (gameId === PICTURE_GAME) gameStats.best_score = displayBest(gameId, gameStats);
   const stats = { ...input.stats, [gameId]: gameStats };
 
   let profile = { ...input.profile };

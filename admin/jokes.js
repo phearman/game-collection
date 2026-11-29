@@ -1,8 +1,8 @@
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../shared/supabase-config.js?v=5ccf94d7';
-import { element } from '../shared/feedback.js?v=5ccf94d7';
-import { JOKE_CATEGORIES, jokeFieldsError, normalizeJokeBody, parseJokeImport } from './joke-import.js?v=5ccf94d7';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../shared/supabase-config.js?v=70e1c30f';
+import { element } from '../shared/feedback.js?v=70e1c30f';
+import { JOKE_CATEGORIES, jokeFieldsError, normalizeJokeBody, parseJokeImport } from './joke-import.js?v=70e1c30f';
 
-export { JOKE_CATEGORIES, parseJokeImport } from './joke-import.js?v=5ccf94d7';
+export { JOKE_CATEGORIES, parseJokeImport } from './joke-import.js?v=70e1c30f';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const JOKE_SOURCES = ['editor', 'submitted', 'builtin'];
 

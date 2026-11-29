@@ -2,17 +2,17 @@ import {
   BLACK, DIFFICULTIES, ORDERS, AI_DELAY, PASS_DELAY, initState, newGameState, stepState, aiStepState,
   undoState, canUndo, isPlayerTurn, playerColor, legalMoves, counts, detailFor, resultFor, scoreFor,
   cursorMove, HELP_RULES, demoSteps,
-} from './logic.js?v=5ccf94d7';
-import { createProfile } from '../../shared/profile.js?v=5ccf94d7';
-import { LocalStore } from '../../shared/stores/local.js?v=5ccf94d7';
-import { ACHIEVEMENTS, resultOnNewGame } from '../../shared/progress.js?v=5ccf94d7';
-import { bindThemeToggle } from '../../shared/theme.js?v=5ccf94d7';
-import { play as playSound, music } from '../../shared/sound.js?v=5ccf94d7';
-import { setupHelp } from '../../shared/help.js?v=5ccf94d7';
-import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=5ccf94d7';
-import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=5ccf94d7';
-import { confirmQuitBest } from '../../shared/quit.js?v=5ccf94d7';
-import { load, save } from '../../shared/storage.js?v=5ccf94d7';
+} from './logic.js?v=70e1c30f';
+import { createProfile } from '../../shared/profile.js?v=70e1c30f';
+import { LocalStore } from '../../shared/stores/local.js?v=70e1c30f';
+import { ACHIEVEMENTS, resultOnNewGame } from '../../shared/progress.js?v=70e1c30f';
+import { bindThemeToggle } from '../../shared/theme.js?v=70e1c30f';
+import { play as playSound, music } from '../../shared/sound.js?v=70e1c30f';
+import { setupHelp } from '../../shared/help.js?v=70e1c30f';
+import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=70e1c30f';
+import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=70e1c30f';
+import { confirmQuitBest } from '../../shared/quit.js?v=70e1c30f';
+import { load, save } from '../../shared/storage.js?v=70e1c30f';
 
 const GAME_ID = 'reversi';
 const PREF_KEY = `preferences:${GAME_ID}`;

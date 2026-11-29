@@ -3,17 +3,17 @@ import {
   W, H, DT, TRACK_LEN, MAX_SPEED, DIFFICULTIES, MODES, initState, stepState, pauseState, resumeState,
   overlayFor, playerOf, ranking, resultFor, toSave, fromSave, isValidGhost, ghostFor, betterGhost, ghostAt,
   ghostLead, leadLabel,
-} from './logic.js?v=5ccf94d7';
-import { drawScene, sceneView, readPalette, createFx, fxEvents, fxUpdate, fxBusy, endingDone } from './draw.js?v=5ccf94d7';
-import { createProfile } from '../../shared/profile.js?v=5ccf94d7';
-import { LocalStore } from '../../shared/stores/local.js?v=5ccf94d7';
-import { ACHIEVEMENTS, resultOnNewGame } from '../../shared/progress.js?v=5ccf94d7';
-import { bindThemeToggle } from '../../shared/theme.js?v=5ccf94d7';
-import { play, music, ambience } from '../../shared/sound.js?v=5ccf94d7';
-import { setupHelp } from '../../shared/help.js?v=5ccf94d7';
-import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=5ccf94d7';
-import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=5ccf94d7';
-import { load, save } from '../../shared/storage.js?v=5ccf94d7';
+} from './logic.js?v=70e1c30f';
+import { drawScene, sceneView, readPalette, createFx, fxEvents, fxUpdate, fxBusy, endingDone } from './draw.js?v=70e1c30f';
+import { createProfile } from '../../shared/profile.js?v=70e1c30f';
+import { LocalStore } from '../../shared/stores/local.js?v=70e1c30f';
+import { ACHIEVEMENTS, resultOnNewGame } from '../../shared/progress.js?v=70e1c30f';
+import { bindThemeToggle } from '../../shared/theme.js?v=70e1c30f';
+import { play, music, ambience } from '../../shared/sound.js?v=70e1c30f';
+import { setupHelp } from '../../shared/help.js?v=70e1c30f';
+import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=70e1c30f';
+import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=70e1c30f';
+import { load, save } from '../../shared/storage.js?v=70e1c30f';
 
 const GAME_ID = 'moto2';
 const SAVE_EVERY = 30;
