@@ -1,5 +1,5 @@
 // Pure game rules; no DOM, storage or clock reads. All randomness is injectable.
-import { WORDS, AMBIGUITY_LEXICON } from './words.js?v=70e1c30f';
+import { WORDS, AMBIGUITY_LEXICON } from './words.js?v=5d83eeed';
 
 export const ROUND_SIZE = 10;
 export const DIFFICULTIES = Object.freeze({

@@ -4,21 +4,21 @@ import {
   toSave, fromSave, isValidState,
   initAdventure, nextStage, scoreFor, detailFor, resultFor, stageFor, goalText, goalProgress, flipNotice, ridingCloud,
   goalRatio, finalPhase, finalCue, celebrating, tickCelebration, skipCelebration,
-} from './logic.js?v=70e1c30f';
-import { drawScene, readPalette, createFx, fxEvents, fxUpdate, fxBusy, endingDone, fxBanner, fxCelebrate, fxSkipCelebrate } from './draw.js?v=70e1c30f';
-import { createProfile } from '../../shared/profile.js?v=70e1c30f';
-import { LocalStore } from '../../shared/stores/local.js?v=70e1c30f';
-import { ACHIEVEMENTS, resultOnNewGame } from '../../shared/progress.js?v=70e1c30f';
-import { bindThemeToggle } from '../../shared/theme.js?v=70e1c30f';
-import { currentSkin, isDark, SKIN_EVENT } from '../../shared/skin.js?v=70e1c30f';
-import { skinPalette } from './skins.js?v=70e1c30f';
-import { play, music } from '../../shared/sound.js?v=70e1c30f';
-import { musicTempo } from '../../shared/sound.js?v=70e1c30f';
-import { setupHelp } from '../../shared/help.js?v=70e1c30f';
-import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=70e1c30f';
-import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=70e1c30f';
-import { needsQuitBestConfirm, confirmQuitBest } from '../../shared/quit.js?v=70e1c30f';
-import { load, save } from '../../shared/storage.js?v=70e1c30f';
+} from './logic.js?v=5d83eeed';
+import { drawScene, readPalette, createFx, fxEvents, fxUpdate, fxBusy, endingDone, fxBanner, fxCelebrate, fxSkipCelebrate } from './draw.js?v=5d83eeed';
+import { createProfile } from '../../shared/profile.js?v=5d83eeed';
+import { LocalStore } from '../../shared/stores/local.js?v=5d83eeed';
+import { ACHIEVEMENTS, resultOnNewGame } from '../../shared/progress.js?v=5d83eeed';
+import { bindThemeToggle } from '../../shared/theme.js?v=5d83eeed';
+import { currentSkin, isDark, SKIN_EVENT } from '../../shared/skin.js?v=5d83eeed';
+import { skinPalette } from './skins.js?v=5d83eeed';
+import { play, music } from '../../shared/sound.js?v=5d83eeed';
+import { musicTempo } from '../../shared/sound.js?v=5d83eeed';
+import { setupHelp } from '../../shared/help.js?v=5d83eeed';
+import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=5d83eeed';
+import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=5d83eeed';
+import { needsQuitBestConfirm, confirmQuitBest } from '../../shared/quit.js?v=5d83eeed';
+import { load, save } from '../../shared/storage.js?v=5d83eeed';
 
 const GAME_ID = 'stairs';
 const DIFF_KEY = 'difficulty:stairs'; // 上次選的難度(開新局用)

@@ -2,19 +2,19 @@
 import {
   DIFFICULTIES, DEFAULT_DIFFICULTY, COMICS_UNAVAILABLE, initState, currentQuestion, roundSize, answered, scoreFor, hasActed,
   resultOf, fillState, unfillState, nextState, tickState, cellsOf, guessOf, settlementOf, toSave, isValidState, imagesFor, comicPageUrl,
-} from './logic.js?v=70e1c30f';
-import { loadPool } from './pool.js?v=70e1c30f';
-import { HELP_RULES, demoSteps, renderDemo } from './help.js?v=70e1c30f';
-import { createProfile } from '../../shared/profile.js?v=70e1c30f';
-import { LocalStore } from '../../shared/stores/local.js?v=70e1c30f';
-import { ACHIEVEMENTS } from '../../shared/progress.js?v=70e1c30f';
-import { bindThemeToggle } from '../../shared/theme.js?v=70e1c30f';
-import { play, music } from '../../shared/sound.js?v=70e1c30f';
-import { setupHelp } from '../../shared/help.js?v=70e1c30f';
-import { formatDuration } from '../../shared/duration.js?v=70e1c30f';
-import { xpBreakdownHtml, bestLineHtml } from '../../shared/xp-explain.js?v=70e1c30f';
-import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=70e1c30f';
-import { confirmQuitBest } from '../../shared/quit.js?v=70e1c30f';
+} from './logic.js?v=5d83eeed';
+import { loadPool } from './pool.js?v=5d83eeed';
+import { HELP_RULES, demoSteps, renderDemo } from './help.js?v=5d83eeed';
+import { createProfile } from '../../shared/profile.js?v=5d83eeed';
+import { LocalStore } from '../../shared/stores/local.js?v=5d83eeed';
+import { ACHIEVEMENTS } from '../../shared/progress.js?v=5d83eeed';
+import { bindThemeToggle } from '../../shared/theme.js?v=5d83eeed';
+import { play, music } from '../../shared/sound.js?v=5d83eeed';
+import { setupHelp } from '../../shared/help.js?v=5d83eeed';
+import { formatDuration } from '../../shared/duration.js?v=5d83eeed';
+import { xpBreakdownHtml, bestLineHtml } from '../../shared/xp-explain.js?v=5d83eeed';
+import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=5d83eeed';
+import { confirmQuitBest } from '../../shared/quit.js?v=5d83eeed';
 
 const GAME_ID = 'idiom-chain';
 const $ = (id) => document.getElementById(id);

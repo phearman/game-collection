@@ -1,7 +1,7 @@
-import { PICTURE_GAME, PICTURE_LEVELS, pictureBestOf, displayBest } from './game-best.js?v=70e1c30f';
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js?v=70e1c30f';
-import { levelFor } from './progress.js?v=70e1c30f';
-import { markCloudOffline } from './cloud-status.js?v=70e1c30f';
+import { PICTURE_GAME, PICTURE_LEVELS, pictureBestOf, displayBest } from './game-best.js?v=5d83eeed';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js?v=5d83eeed';
+import { levelFor } from './progress.js?v=5d83eeed';
+import { markCloudOffline } from './cloud-status.js?v=5d83eeed';
 
 const AUTH_KEY = 'gc:auth';
 const REFRESH_LOCK_KEY = 'gc:auth-refresh-lock';
@@ -515,7 +515,7 @@ export async function selectCloudStore(local) {
   };
   if (!rt.auth.session) { showNotice(); return guarded(local); }
   if (!rt.store) {
-    const { SupabaseStore } = await import('./stores/supabase.js?v=70e1c30f');
+    const { SupabaseStore } = await import('./stores/supabase.js?v=5d83eeed');
     rt.store = new SupabaseStore({ auth: rt.auth });
     try {
       rt.notice = await prepareCloudStore({ auth: rt.auth, local, cloud: rt.store });

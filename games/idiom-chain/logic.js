@@ -1,6 +1,6 @@
 // G17 看圖猜成語(RS138 第一期):純規則,不碰 DOM、儲存、網路或時鐘;隨機數可注入。
 // 驗收依據 workbook/plans/rs138-idiom-picture.md R1~R11。題圖=文言文網站「成語集」整組四格漫畫(R2、R4)。
-import { WORDS, AMBIGUITY_LEXICON } from '../idiom/words.js?v=70e1c30f';
+import { WORDS, AMBIGUITY_LEXICON } from '../idiom/words.js?v=5d83eeed';
 
 export const ROUND_SIZE = 10;            // R3
 export const DIFFICULTIES = Object.freeze({ // R5

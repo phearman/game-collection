@@ -1,4 +1,4 @@
-import { initState, answerState, currentQuestion, cellsOf, questionScore } from './logic.js?v=70e1c30f';
+import { initState, answerState, currentQuestion, cellsOf, questionScore } from './logic.js?v=5d83eeed';
 
 export const HELP_RULES = [
   '一局 10 題,從 6 個候選字中選字填空。',

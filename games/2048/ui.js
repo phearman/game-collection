@@ -2,19 +2,19 @@
 import {
   move, initState, stepState, undoState, continueState, settleState, canUndo, isInvalidMove, shownBest,
   toSave, fromSave, maxTile, overlayFor, isValidState, suggestMove,
-} from './logic.js?v=70e1c30f';
-import { createProfile } from '../../shared/profile.js?v=70e1c30f';
-import { LocalStore } from '../../shared/stores/local.js?v=70e1c30f';
-import { ACHIEVEMENTS, resultOnGameOver, resultOnNewGame, needsQuitConfirm } from '../../shared/progress.js?v=70e1c30f';
-import { bindThemeToggle } from '../../shared/theme.js?v=70e1c30f';
-import { play, music } from '../../shared/sound.js?v=70e1c30f';
-import { setupHelp } from '../../shared/help.js?v=70e1c30f';
-import { swipe } from '../../shared/touch.js?v=70e1c30f';
-import { xpBreakdownHtml, bestLineHtml } from '../../shared/xp-explain.js?v=70e1c30f';
-import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=70e1c30f';
-import { quitBestNote } from '../../shared/quit.js?v=70e1c30f';
-import { DEMO_STUCK_LEFT, DEMO_FULL } from './demo.js?v=70e1c30f';
-import { load, save } from '../../shared/storage.js?v=70e1c30f';
+} from './logic.js?v=5d83eeed';
+import { createProfile } from '../../shared/profile.js?v=5d83eeed';
+import { LocalStore } from '../../shared/stores/local.js?v=5d83eeed';
+import { ACHIEVEMENTS, resultOnGameOver, resultOnNewGame, needsQuitConfirm } from '../../shared/progress.js?v=5d83eeed';
+import { bindThemeToggle } from '../../shared/theme.js?v=5d83eeed';
+import { play, music } from '../../shared/sound.js?v=5d83eeed';
+import { setupHelp } from '../../shared/help.js?v=5d83eeed';
+import { swipe } from '../../shared/touch.js?v=5d83eeed';
+import { xpBreakdownHtml, bestLineHtml } from '../../shared/xp-explain.js?v=5d83eeed';
+import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=5d83eeed';
+import { quitBestNote } from '../../shared/quit.js?v=5d83eeed';
+import { DEMO_STUCK_LEFT, DEMO_FULL } from './demo.js?v=5d83eeed';
+import { load, save } from '../../shared/storage.js?v=5d83eeed';
 
 const GAME_ID = '2048';
 const MODE_KEY = 'mode:2048'; // 上次選的模式:normal / kids(RS6 小朋友模式 = 輔助局)
