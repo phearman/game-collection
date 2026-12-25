@@ -2,18 +2,18 @@
 import {
   SIZE, TICK_MS, DIFFICULTIES, initState, turnState, tickState, pauseState, resumeState, overlayFor,
   toSave, fromSave, isValidState,
-} from './logic.js?v=5d83eeed';
-import { createProfile } from '../../shared/profile.js?v=5d83eeed';
-import { LocalStore } from '../../shared/stores/local.js?v=5d83eeed';
-import { ACHIEVEMENTS, resultOnGameOver, resultOnNewGame } from '../../shared/progress.js?v=5d83eeed';
-import { bindThemeToggle } from '../../shared/theme.js?v=5d83eeed';
-import { play, music } from '../../shared/sound.js?v=5d83eeed';
-import { setupHelp } from '../../shared/help.js?v=5d83eeed';
-import { swipe, dpad } from '../../shared/touch.js?v=5d83eeed';
-import { xpBreakdownHtml, bestLineHtml } from '../../shared/xp-explain.js?v=5d83eeed';
-import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=5d83eeed';
-import { needsQuitBestConfirm, confirmQuitBest } from '../../shared/quit.js?v=5d83eeed';
-import { load, save } from '../../shared/storage.js?v=5d83eeed';
+} from './logic.js?v=91e63ec6';
+import { createProfile } from '../../shared/profile.js?v=91e63ec6';
+import { LocalStore } from '../../shared/stores/local.js?v=91e63ec6';
+import { ACHIEVEMENTS, resultOnGameOver, resultOnNewGame } from '../../shared/progress.js?v=91e63ec6';
+import { bindThemeToggle } from '../../shared/theme.js?v=91e63ec6';
+import { play, music } from '../../shared/sound.js?v=91e63ec6';
+import { setupHelp } from '../../shared/help.js?v=91e63ec6';
+import { swipe, dpad } from '../../shared/touch.js?v=91e63ec6';
+import { xpBreakdownHtml, bestLineHtml } from '../../shared/xp-explain.js?v=91e63ec6';
+import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=91e63ec6';
+import { needsQuitBestConfirm, confirmQuitBest } from '../../shared/quit.js?v=91e63ec6';
+import { load, save } from '../../shared/storage.js?v=91e63ec6';
 
 const GAME_ID = 'snake';
 const DIFF_KEY = 'difficulty:snake'; // 上次選的難度(開新局用)

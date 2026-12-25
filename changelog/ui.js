@@ -1,5 +1,5 @@
-import { CHANGELOG, filterChangelog } from '../shared/changelog.js?v=5d83eeed';
-import { bindThemeToggle } from '../shared/theme.js?v=5d83eeed';
+import { CHANGELOG, filterChangelog } from '../shared/changelog.js?v=91e63ec6';
+import { bindThemeToggle } from '../shared/theme.js?v=91e63ec6';
 
 bindThemeToggle(document.getElementById('theme'));
 

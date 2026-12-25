@@ -1,6 +1,6 @@
-import { load, save } from './storage.js?v=5d83eeed';
-import { mountSoundToggle } from './sound.js?v=5d83eeed';
-import { mountSkinToggle } from './skin.js?v=5d83eeed';
+import { load, save } from './storage.js?v=91e63ec6';
+import { mountSoundToggle } from './sound.js?v=91e63ec6';
+import { mountSkinToggle } from './skin.js?v=91e63ec6';
 
 const root = document.documentElement;
 

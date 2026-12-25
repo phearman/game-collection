@@ -1,6 +1,6 @@
-import { createAuth } from '../../shared/auth.js?v=5d83eeed';
-import { createLineLinkClient, LINK_STATUS } from '../../shared/line-link.js?v=5d83eeed';
-import { displayName } from '../../shared/feedback.js?v=5d83eeed';
+import { createAuth } from '../../shared/auth.js?v=91e63ec6';
+import { createLineLinkClient, LINK_STATUS } from '../../shared/line-link.js?v=91e63ec6';
+import { displayName } from '../../shared/feedback.js?v=91e63ec6';
 
 export async function initLinkPage({ doc = globalThis.document, auth = createAuth(),
   client = createLineLinkClient({ auth }), location = globalThis.location, history = globalThis.history } = {}) {
@@ -66,7 +66,7 @@ export async function initLinkPage({ doc = globalThis.document, auth = createAut
 }
 
 if (globalThis.document) {
-  const { bindThemeToggle } = await import('../../shared/theme.js?v=5d83eeed');
+  const { bindThemeToggle } = await import('../../shared/theme.js?v=91e63ec6');
   bindThemeToggle(document.getElementById('theme'));
   initLinkPage().catch(() => { document.getElementById('link-message').textContent = '帳號功能暫時無法使用,請稍後重試'; });
 }

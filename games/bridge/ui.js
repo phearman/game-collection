@@ -1,17 +1,17 @@
 import { FIELD_W, FIELD_H, DT, DIFFICULTIES, initState, stepState, pauseState, resumeState,
-  canPress, isAnimating, checkpointFor, toSave, fromSave, finishInfo, statusText, HELP_RULES, demoSteps } from './logic.js?v=5d83eeed';
-import { drawScene, readPalette, createFx, fxEvents, fxUpdate, fxBusy } from './draw.js?v=5d83eeed';
-import { createProfile } from '../../shared/profile.js?v=5d83eeed';
-import { LocalStore } from '../../shared/stores/local.js?v=5d83eeed';
-import { ACHIEVEMENTS } from '../../shared/progress.js?v=5d83eeed';
-import { bindThemeToggle } from '../../shared/theme.js?v=5d83eeed';
-import { currentSkin, isDark, SKIN_EVENT } from '../../shared/skin.js?v=5d83eeed';
-import { setupHelp } from '../../shared/help.js?v=5d83eeed';
-import { play, music } from '../../shared/sound.js?v=5d83eeed';
-import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=5d83eeed';
-import { confirmQuitBest } from '../../shared/quit.js?v=5d83eeed';
-import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=5d83eeed';
-import { load, save } from '../../shared/storage.js?v=5d83eeed';
+  canPress, isAnimating, checkpointFor, toSave, fromSave, finishInfo, statusText, HELP_RULES, demoSteps } from './logic.js?v=91e63ec6';
+import { drawScene, readPalette, createFx, fxEvents, fxUpdate, fxBusy } from './draw.js?v=91e63ec6';
+import { createProfile } from '../../shared/profile.js?v=91e63ec6';
+import { LocalStore } from '../../shared/stores/local.js?v=91e63ec6';
+import { ACHIEVEMENTS } from '../../shared/progress.js?v=91e63ec6';
+import { bindThemeToggle } from '../../shared/theme.js?v=91e63ec6';
+import { currentSkin, isDark, SKIN_EVENT } from '../../shared/skin.js?v=91e63ec6';
+import { setupHelp } from '../../shared/help.js?v=91e63ec6';
+import { play, music } from '../../shared/sound.js?v=91e63ec6';
+import { settlePlay, DUPLICATE_FINISH_TEXT } from '../../shared/settle.js?v=91e63ec6';
+import { confirmQuitBest } from '../../shared/quit.js?v=91e63ec6';
+import { appendXpBreakdown, bestLine } from '../../shared/xp-explain.js?v=91e63ec6';
+import { load, save } from '../../shared/storage.js?v=91e63ec6';
 
 const GAME_ID = 'bridge';
 const PREF_KEY = 'difficulty:bridge';

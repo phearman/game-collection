@@ -1,4 +1,4 @@
-import { initState, fillState, cellsOf, seededRng } from './logic.js?v=5d83eeed';
+import { initState, fillState, cellsOf, seededRng } from './logic.js?v=91e63ec6';
 
 const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 

@@ -1,16 +1,16 @@
-import { displayBest } from './game-best.js?v=5d83eeed';
-import { parseDailySlot } from './daily-slots.js?v=5d83eeed';
+import { displayBest } from './game-best.js?v=91e63ec6';
+import { parseDailySlot } from './daily-slots.js?v=91e63ec6';
 // 個人紀錄 API 核心(RS1):規則一律呼叫 progress.js,這裡只串接 store。
 // 不載入各遊戲的 logic.js(IR46):大廳只讀摘要,直接用本檔;要讀存檔或匯入的頁面用 profile.js(帶各遊戲存檔檢查)。
-import { GAMES } from './games.js?v=5d83eeed';
-import { LocalStore, filterImportSaves } from './stores/local.js?v=5d83eeed';
-import { failureReason, allInOrder } from './stores/errors.js?v=5d83eeed';
-import { showStorageWarning } from './settle.js?v=5d83eeed';
-import { cloudEnabled } from './supabase-config.js?v=5d83eeed';
+import { GAMES } from './games.js?v=91e63ec6';
+import { LocalStore, filterImportSaves } from './stores/local.js?v=91e63ec6';
+import { failureReason, allInOrder } from './stores/errors.js?v=91e63ec6';
+import { showStorageWarning } from './settle.js?v=91e63ec6';
+import { cloudEnabled } from './supabase-config.js?v=91e63ec6';
 import {
   emptyProfile, migrateLegacyBest, applyFinish, applyUnlock, levelProgress, ACHIEVEMENTS, ACHIEVEMENT_XP, recentOrder,
   timerInit, timerEvent, timerSeconds, validateImport, isValidGameSave, pushPlay, exportData, exportFileName, iso, PLAYS_LIMIT,
-} from './progress.js?v=5d83eeed';
+} from './progress.js?v=91e63ec6';
 
 // randomUUID 只在安全來源(https / localhost)可用;其他情況退回 getRandomValues 組 v4 UUID。
 function uuid() {
@@ -47,7 +47,7 @@ export async function createProfile({
     await store.cleanupDailySlots(slotDays.at(-1));
   }
   if (cloudEnabled && win && store instanceof LocalStore && !store.storage) {
-    const { selectCloudStore, createCloudProfile } = await import('./auth.js?v=5d83eeed');
+    const { selectCloudStore, createCloudProfile } = await import('./auth.js?v=91e63ec6');
     store = await selectCloudStore(store);
     if (store.cloud) return createCloudProfile({ store, now, gameList, doc, win, stateValidators, saveSlots }, createProfile);
   }

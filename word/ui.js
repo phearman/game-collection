@@ -1,6 +1,6 @@
-import { bindThemeToggle } from '../shared/theme.js?v=5d83eeed';
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, cloudEnabled } from '../shared/supabase-config.js?v=5d83eeed';
-import { parseWord, parseAiSource, wordModel } from './word-page.js?v=5d83eeed';
+import { bindThemeToggle } from '../shared/theme.js?v=91e63ec6';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, cloudEnabled } from '../shared/supabase-config.js?v=91e63ec6';
+import { parseWord, parseAiSource, wordModel } from './word-page.js?v=91e63ec6';
 
 bindThemeToggle(document.getElementById('theme'));
 const word = parseWord(location.search);
